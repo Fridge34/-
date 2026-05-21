@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HomeWay — Агентство недвижимости</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <header class="header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo">HomeWay</a>
+            <nav class="nav" id="mainNav">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="active">Главная</a></li>
+                    <li><a href="about.html">О нас</a></li>
+                    <li><a href="services.html">Услуги</a></li>
+                    <li><a href="portfolio.html">Объекты</a></li>
+                    <li><a href="blog.html">Блог</a></li>
+                    <li><a href="contact.html">Контакты</a></li>
+                </ul>
+            </nav>
+            <button class="burger" id="burgerMenu" aria-label="Меню">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h1 class="fade-in">Ваш идеальный дом <br>начинается здесь</h1>
+                <p class="fade-in">Более 12 лет помогаем покупать, продавать и инвестировать в недвижимость по всей стране. Закрыли 3 500+ сделок.</p>
+                <a href="portfolio.html" class="btn btn-primary fade-in">Смотреть объекты</a>
+            </div>
+        </section>
+
+        <section class="features container">
+            <div class="feature-card glass fade-in">
+                <div class="icon">🏡</div>
+                <h3>Продажа и покупка</h3>
+                <p>Полное сопровождение: от оценки до регистрации. Находим варианты на 30% быстрее рынка.</p>
+            </div>
+            <div class="feature-card glass fade-in">
+                <div class="icon">📊</div>
+                <h3>Инвестиции</h3>
+                <p>Подбираем объекты с доходностью до 18% годовых. Анализируем риски и перспективы районов.</p>
+            </div>
+            <div class="feature-card glass fade-in">
+                <div class="icon">⚖️</div>
+                <h3>Юридическая чистота</h3>
+                <p>Проверяем историю квартиры за 72 часа. Гарантируем безопасность сделки — или вернём комиссию.</p>
+            </div>
+        </section>
+
+        <!-- Аналитический график -->
+        <section class="analytics container fade-in">
+            <h2 class="section-title">Средняя стоимость м² в новостройках Москвы</h2>
+            <div class="chart-container glass">
+                <canvas id="priceChart"></canvas>
+            </div>
+        </section>
+
+        <section class="cta container fade-in">
+            <div class="glass cta-inner">
+                <h2>Хотите продать квартиру за 30 дней?</h2>
+                <p>Бесплатная оценка и маркетинговый план уже сегодня.</p>
+                <a href="contact.html" class="btn btn-primary">Оставить заявку</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <p>&copy; 2026 HomeWay. Все права защищены.</p>
+            <nav>
+                <a href="contact.html">Контакты</a>
+                <a href="#">Политика конфиденциальности</a>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="assets/script.js"></script>
+    <script>
+        // График цен на недвижимость
+        const ctx = document.getElementById('priceChart')?.getContext('2d');
+        if (ctx) {
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['2020', '2021', '2022', '2023', '2024', '2025', '2026'],
+                    datasets: [{
+                        label: 'тыс. ₽ за м²',
+                        data: [195, 220, 245, 270, 305, 340, 365],
+                        borderColor: '#d4af37',
+                        backgroundColor: 'rgba(212, 175, 55, 0.1)',
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: { legend: { display: false } }
+                }
+            });
+        }
+    </script>
+</body>
+</html>

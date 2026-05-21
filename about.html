@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>О компании — HomeWay</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <header class="header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo">HomeWay</a>
+            <nav class="nav" id="mainNav">
+                <ul class="nav-list">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="about.html" class="active">О нас</a></li>
+                    <li><a href="services.html">Услуги</a></li>
+                    <li><a href="portfolio.html">Объекты</a></li>
+                    <li><a href="blog.html">Блог</a></li>
+                    <li><a href="contact.html">Контакты</a></li>
+                </ul>
+            </nav>
+            <button class="burger" id="burgerMenu" aria-label="Меню">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-hero">
+            <div class="container">
+                <h1 class="fade-in">О компании</h1>
+                <p class="fade-in">12 лет делаем рынок недвижимости прозрачным и безопасным.</p>
+            </div>
+        </section>
+
+        <section class="content container">
+            <div class="about-grid">
+                <div class="about-text fade-in">
+                    <h2>Наша миссия</h2>
+                    <p>HomeWay — это команда из 50+ аттестованных риелторов, юристов и аналитиков. Мы не просто показываем квартиры, а выстраиваем стратегию под ключ: от поиска до регистрации права собственности.</p>
+                    <p>Входим в ТОП-10 агентств России по версии «Рейтинг недвижимости 2025». Каждая третья сделка — по рекомендации.</p>
+                </div>
+                <div class="about-image fade-in">
+                    <img src="https://placehold.co/600x400/1a1f24/d4af37?text=Команда+HomeWay" alt="Команда">
+                </div>
+            </div>
+        </section>
+
+        <!-- Радар компетенций -->
+        <section class="skills-chart container fade-in">
+            <h2 class="section-title">Экспертиза команды</h2>
+            <div class="chart-container glass">
+                <canvas id="skillsRadar"></canvas>
+            </div>
+        </section>
+
+        <section class="team container">
+            <h2 class="section-title fade-in">Руководители направлений</h2>
+            <div class="team-grid">
+                <div class="team-card glass fade-in">
+                    <img src="https://placehold.co/150x150/1a1f24/d4af37?text=CEO" alt="Елена Воронова">
+                    <h3>Елена Воронова</h3>
+                    <p>Управляющий партнёр</p>
+                </div>
+                <div class="team-card glass fade-in">
+                    <img src="https://placehold.co/150x150/1a1f24/d4af37?text=CTO" alt="Андрей Панин">
+                    <h3>Андрей Панин</h3>
+                    <p>Директор по инвестициям</p>
+                </div>
+                <div class="team-card glass fade-in">
+                    <img src="https://placehold.co/150x150/1a1f24/d4af37?text=COO" alt="Мария Светлова">
+                    <h3>Мария Светлова</h3>
+                    <p>Глава юридического отдела</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats container">
+            <div class="stat-card glass fade-in">
+                <span class="stat-number">3 500+</span>
+                <span>сделок</span>
+            </div>
+            <div class="stat-card glass fade-in">
+                <span class="stat-number">98%</span>
+                <span>положительных отзывов</span>
+            </div>
+            <div class="stat-card glass fade-in">
+                <span class="stat-number">15</span>
+                <span>городов присутствия</span>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <p>&copy; 2026 HomeWay</p>
+            <nav>
+                <a href="contact.html">Контакты</a>
+                <a href="#">Политика конфиденциальности</a>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="assets/script.js"></script>
+    <script>
+        // Радар компетенций
+        const radarCtx = document.getElementById('skillsRadar')?.getContext('2d');
+        if (radarCtx) {
+            new Chart(radarCtx, {
+                type: 'radar',
+                data: {
+                    labels: ['Продажи', 'Инвестиции', 'Право', 'Маркетинг', 'Аналитика', 'Переговоры'],
+                    datasets: [{
+                        label: 'Уровень экспертизы',
+                        data: [95, 88, 98, 85, 90, 92],
+                        backgroundColor: 'rgba(212, 175, 55, 0.2)',
+                        borderColor: '#d4af37',
+                        pointBackgroundColor: '#d4af37'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: { r: { beginAtZero: true, max: 100 } }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
